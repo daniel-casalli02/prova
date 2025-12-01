@@ -1,0 +1,24 @@
+// prisma/schema.prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Exemplo de modelo
+model transporte {
+  id        Int      @id @default(autoincrement())
+  linha     String
+  origem    String
+  destino   String
+  horario   String
+  tarifa    Int
+  veiculo   String
+  status    String
+
+  @@map("transporte")
+}
